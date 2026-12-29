@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8f526b">
+<title>NOUF — A Little World Made of Memories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<style>
+:root{--pink:#e6a5b8;--rose:#b96782;--wine:#704456;--ink:#382631;--cream:#fff5f2;--glass:rgba(255,239,243,.22);--line:rgba(255,255,255,.36);--serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",sans-serif;--arabic:"Noto Sans Arabic",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y proximity;background:#4b293b}body{margin:0;color:#fff8f7;font-family:var(--sans);background:#4b293b;overflow-x:hidden}button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+.scene{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;scroll-snap-align:start}
+.scene:before{content:"";position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transform:scale(1.025)}
+.scene:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,rgba(39,17,32,.64),rgba(100,48,69,.28) 48%,rgba(39,17,32,.57))}
+#home:before{background-image:url('https://deluxyflowers.com/cdn/shop/files/maxi_bouquet.png?v=1756369659&width=2400')}
+#story:before{background-image:url('https://i.pinimg.com/736x/0a/b1/4c/0ab14ceb0dbceb1f7750c5ba86ffcb73.jpg')}
+#gallery:before{background-image:url('https://www.interiorcompany.com/in/wp-content/uploads/2024/01/flowers-classic-and-synonymous-with-romance-romantic-bedroom-ideas.jpg')}
+#letter:before{background-image:url('https://www.aiwaflowers.ae/cdn/shop/files/aiwa-blush-roses-bouquet-25-pink-roses-bed-close-up-dubai_jpg.jpg?v=1774456283&width=1200')}
+#home:after{background:linear-gradient(90deg,rgba(44,20,36,.52),rgba(76,34,54,.26) 55%,rgba(39,17,32,.43)),linear-gradient(0deg,rgba(38,18,31,.5),transparent 40%)}
+.topbar{position:absolute;z-index:10;top:max(16px,env(safe-area-inset-top));left:5%;right:5%;height:54px;border:1px solid var(--line);background:rgba(255,231,237,.15);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:40px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;box-shadow:0 10px 40px #31182725}
+.brand{display:flex;align-items:center;gap:9px;font:600 20px var(--serif);letter-spacing:.08em}.brand i{width:22px}
+.navlinks{display:flex;gap:5px;align-items:center}.navlinks a{font-size:12px;padding:9px 12px;border-radius:30px;color:#fff0f4;opacity:.9}.navlinks a.active,.navlinks a:hover{background:#fff3f43a}
+.top-actions{display:flex;gap:8px}#studioOpen,#mobileStudio{display:none!important}.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid #ffffff55;background:#ffffff22;color:white;display:grid;place-items:center;backdrop-filter:blur(10px)}
+.hero-copy{position:absolute;left:8%;right:8%;top:24%;text-align:center;max-width:780px;margin:auto;text-shadow:0 2px 24px #351a2c66}
+.eyebrow{font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:#ffe4ed}.hero-title{font:500 clamp(76px,17vw,164px)/.78 var(--serif);letter-spacing:-.045em;color:#ffd0df;margin:26px 0 18px;text-shadow:0 5px 40px #31172760}.hero-title span{display:inline-block;transform:rotate(-5deg);font-size:.55em;margin-left:8px;color:#ffb6ce}
+.tagline{font:italic clamp(19px,4vw,28px) var(--serif);margin:0 auto 26px;max-width:520px}.primary{display:inline-flex;align-items:center;gap:12px;padding:13px 22px;border:1px solid #fff9;border-radius:40px;background:linear-gradient(135deg,#fff4f2aa,#d884a577);color:white;backdrop-filter:blur(16px);font-size:12px;box-shadow:0 12px 32px #29132245;transition:.3s}.primary:hover{transform:translateY(-3px);background:#fff3f4aa}
+.hero-stamp{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.18em;text-align:center;color:#ffe6ee}.scrollmark{display:block;margin:0 auto 9px;width:23px;height:37px;border:1px solid #fff9;border-radius:18px;position:relative}.scrollmark:after{content:"";position:absolute;top:7px;left:9px;width:3px;height:7px;background:#fff;border-radius:5px;animation:scroll 1.6s infinite}@keyframes scroll{to{transform:translateY(11px);opacity:0}}
+.floating{position:absolute;pointer-events:none;opacity:.8;filter:drop-shadow(0 8px 15px #31172966);animation:drift 7s ease-in-out infinite}.f1{right:8%;top:42%;color:#ffd4e2}.f2{left:5%;top:52%;color:#ffc3d6;animation-delay:-2s}.f3{right:15%;bottom:16%;color:#ffe2ea;animation-delay:-4s}.floating svg{width:30px;height:30px;stroke-width:1.25}@keyframes drift{50%{transform:translateY(-18px) rotate(9deg)}}
+.scene-inner{position:relative;z-index:2;min-height:100svh;padding:105px 7vw 70px;display:flex;align-items:center}
+.story-layout{width:min(1100px,100%);margin:auto;display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;align-items:center}
+.glass-panel{background:linear-gradient(135deg,rgba(255,238,243,.25),rgba(255,255,255,.09));border:1px solid #ffffff55;border-radius:28px;backdrop-filter:blur(18px);box-shadow:0 25px 80px #2a132433}
+.story-card{padding:clamp(25px,5vw,52px)}.section-kicker{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#ffe0ea}.date{font:500 clamp(38px,7vw,68px)/1 var(--serif);margin:15px 0 6px}.story-sub{font:italic 22px var(--serif);color:#ffe1e9}.story-quote{font:italic clamp(24px,4vw,38px)/1.2 var(--serif);text-align:center;max-width:470px;margin:30px auto}.memory-photo{position:relative;max-width:440px;margin:auto;transform:rotate(3deg);padding:12px;background:#fff4f0;border-radius:8px;box-shadow:0 24px 55px #1b0d18aa}.memory-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.photo-note{font:italic 17px var(--serif);color:#744c5a;text-align:center;padding:9px 0 1px}
+.section-heading{font:500 clamp(48px,9vw,88px)/.9 var(--serif);margin:10px 0 16px;color:#ffe0e9}.gallery-intro{max-width:520px;font:italic 21px var(--serif);color:#ffe9ef}
+.gallery-content{width:min(1100px,100%);margin:auto}.gallery-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px}.gallery-strip{display:flex;gap:16px;overflow-x:auto;padding:10px 2px 28px;scroll-snap-type:x mandatory;scrollbar-width:none}.gallery-strip::-webkit-scrollbar{display:none}.media-tile{position:relative;flex:0 0 min(68vw,270px);height:min(64vh,490px);border:1px solid #fff9;border-radius:150px 150px 20px 20px;overflow:hidden;scroll-snap-align:center;box-shadow:0 25px 55px #25111d70;background:#9e6479}.media-tile img,.media-tile video{width:100%;height:100%;object-fit:cover;display:block}.media-tile:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#321a2bc9)}.tile-caption{position:absolute;z-index:2;bottom:20px;left:18px;right:18px;font:italic 20px var(--serif)}
+.letter-wrap{width:min(900px,100%);margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}.envelope{position:relative;max-width:430px;width:100%;aspect-ratio:1.35;background:linear-gradient(145deg,#ffdce5,#c97f9a);border-radius:12px;box-shadow:0 30px 80px #210f1b80;display:grid;place-items:center;cursor:pointer;transition:.5s;overflow:hidden}.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#b96e8b 50%,transparent 51%),linear-gradient(35deg,transparent 49%,#f7bdcf 50%,transparent 51%);opacity:.8}.seal{z-index:1;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#a45d76,#6d344d);border:3px solid #e9b5c5;color:#ffe4ec;box-shadow:0 5px 20px #71364e88}.envelope:hover{transform:translateY(-8px) rotate(-1deg)}.letter-copy h2{font:italic 56px var(--serif);margin:8px 0}.letter-copy p{font:italic 22px var(--serif);color:#ffe7ed}
+.footer{position:absolute;z-index:3;bottom:0;left:0;right:0;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(0deg,#321a2b88,transparent);font:16px var(--serif)}
+.mobile-nav{display:none}
+.modal{position:fixed;inset:0;z-index:50;background:#1b0e18b8;backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modal-card{width:min(620px,100%);max-height:90svh;overflow:auto;background:#fff7f5;color:#513342;border-radius:24px;padding:24px;box-shadow:0 25px 90px #160a12aa}.modal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.modal h2{font:600 34px var(--serif);margin:0}.close{border:0;background:#f2dbe2;border-radius:50%;width:38px;height:38px;color:#704456}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:12px;color:#855a6d}.field input,.field textarea{width:100%;border:1px solid #e7c6d1;background:white;border-radius:12px;padding:12px;color:#513342;outline:none}.field textarea{min-height:110px;resize:vertical}.admin-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.admin-btn{border:1px solid #d9a9ba;background:#f8e5eb;color:#704456;border-radius:30px;padding:11px 15px;font-size:12px}.admin-btn.dark{background:#78465d;color:white;border-color:#78465d}.hint{font-size:11px;line-height:1.6;color:#947789}.arabic{font-family:var(--arabic);direction:rtl}
+.letter-modal{background:#fff7f1;color:#4c2c3b;text-align:center;padding:34px 26px}.letter-modal p{font:22px/1.8 var(--serif);white-space:pre-wrap}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:700px){
+ .topbar{left:4%;right:4%;height:48px;padding:0 12px}.brand{font-size:18px}.navlinks{display:none}.top-actions .iconbtn{width:34px;height:34px}
+ .hero-copy{top:26%;left:6%;right:6%}.hero-title{font-size:clamp(76px,21vw,116px);margin:25px 0 17px}.eyebrow{font-size:9px;letter-spacing:.25em}.tagline{font-size:22px}.hero-stamp{bottom:12%}
+ .scene-inner{padding:88px 6% 88px;align-items:center}.story-layout{grid-template-columns:1fr;gap:28px}.story-card{padding:27px}.date{font-size:51px}.story-quote{font-size:27px;margin:0 auto 18px}.memory-photo{max-width:270px}
+ .gallery-head{display:block}.section-heading{font-size:64px}.gallery-intro{font-size:19px}.media-tile{flex-basis:72vw;height:56svh}
+ .letter-wrap{grid-template-columns:1fr;gap:30px}.envelope{max-width:310px;margin:auto}.letter-copy{text-align:center}.letter-copy h2{font-size:48px}
+ .footer{display:none}.mobile-nav{display:flex;position:fixed;z-index:20;bottom:max(10px,env(safe-area-inset-bottom));left:5%;right:5%;height:58px;border-radius:35px;background:#fff0f2d9;color:#73495c;border:1px solid #fff;backdrop-filter:blur(20px);justify-content:space-around;align-items:center;box-shadow:0 8px 35px #2a122144}.mobile-nav a,.mobile-nav button{display:grid;place-items:center;width:42px;height:42px;border:0;background:transparent;color:inherit}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<section class="scene" id="home">
+ <header class="topbar">
+  <a class="brand" href="#home"><i data-lucide="crown"></i> NOUF</a>
+  <nav class="navlinks"><a class="active" href="#home">Home</a><a href="#story">Memories</a><a href="#gallery">Gallery</a><a href="#letter">Letter</a></nav>
+  <div class="top-actions"><button class="iconbtn" id="musicToggle" aria-label="Play music"><i data-lucide="music-2"></i></button><button class="iconbtn" id="studioOpen" aria-label="Open private editor"><i data-lucide="sliders-horizontal"></i></button></div>
+ </header>
+ <div class="hero-copy">
+  <div class="eyebrow" id="heroEyebrow">A LITTLE WORLD MADE OF MEMORIES</div>
+  <h1 class="hero-title" id="heroName">NOUF<span><i data-lucide="heart" style="width:.55em;height:.55em;stroke-width:1.2"></i></span></h1>
+  <p class="tagline" id="heroTagline">Thank you for being a part of my life</p>
+  <a class="primary" href="#story"><i data-lucide="play" width="15"></i> Explore Our World <i data-lucide="arrow-right" width="15"></i></a>
+ </div>
+ <div class="floating f1" aria-hidden="true"><i data-lucide="sparkles"></i></div><div class="floating f2" aria-hidden="true"><i data-lucide="flower-2"></i></div><div class="floating f3" aria-hidden="true"><i data-lucide="heart"></i></div>
+ <div class="hero-stamp"><span class="scrollmark"></span>SCROLL TO EXPLORE</div>
+</section>
+<section class="scene" id="story">
+ <div class="scene-inner">
+  <div class="story-layout">
+   <div class="glass-panel story-card reveal">
+    <div class="section-kicker"><i data-lucide="calendar-heart" style="width:15px;vertical-align:middle"></i> OUR STORY</div>
+    <div class="date" id="memoryDate">October 5, 2025</div>
+    <div class="story-sub" id="memoryTitle">The day our story began</div>
+    <p style="line-height:1.7;color:#ffedf1" id="memoryText">A little date that became a beautiful part of our story.</p>
+    <a class="primary" href="#gallery">Explore memories <i data-lucide="arrow-right" width="15"></i></a>
+   </div>
+   <div class="reveal">
+    <div class="memory-photo"><img id="storyPhoto" src="https://deluxyflowers.com/cdn/shop/files/maxi_bouquet.png?v=1756369659&width=1000" alt="Pink roses"><div class="photo-note">A moment to keep</div></div>
+    <p class="story-quote" id="storyQuote">“You make my world brighter, even in the quietest moments.”</p>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="scene" id="gallery">
+ <div class="scene-inner">
+  <div class="gallery-content">
+   <div class="gallery-head reveal"><div><div class="section-kicker">THE LITTLE THINGS</div><h2 class="section-heading">Our Gallery</h2><p class="gallery-intro">Moments that deserve their own little place.</p></div><button class="primary" id="galleryHint">Swipe to explore <i data-lucide="move-horizontal" width="15"></i></button></div>
+   <div class="gallery-strip" id="galleryStrip">
+    <article class="media-tile"><img src="https://i.pinimg.com/736x/0a/b1/4c/0ab14ceb0dbceb1f7750c5ba86ffcb73.jpg" alt="Pink roses"><div class="tile-caption">A little softness</div></article>
+    <article class="media-tile"><img src="https://www.interiorcompany.com/in/wp-content/uploads/2024/01/flowers-classic-and-synonymous-with-romance-romantic-bedroom-ideas.jpg" alt="Soft floral room"><div class="tile-caption">A beautiful memory</div></article>
+    <article class="media-tile"><img src="https://www.aiwaflowers.ae/cdn/shop/files/aiwa-blush-roses-bouquet-25-pink-roses-bed-close-up-dubai_jpg.jpg?v=1774456283&width=900" alt="Blush bouquet"><div class="tile-caption">Just because</div></article>
+   </div>
+   <p class="hint" style="color:#ffe8ef">Your own photos and videos can be added from the private studio.</p>
+  </div>
+ </div>
+</section>
+<section class="scene" id="letter">
+ <div class="scene-inner">
+  <div class="letter-wrap">
+   <div class="reveal"><div class="envelope" id="openLetter" role="button" tabindex="0" aria-label="Open the letter"><div class="seal"><i data-lucide="crown" width="28"></i></div></div></div>
+   <div class="letter-copy reveal"><div class="section-kicker"><i data-lucide="mail" width="15" style="vertical-align:middle"></i> A PERSONAL NOTE</div><h2>My Letter</h2><p>A little message, saved just for you.</p><button class="primary" id="openLetter2">Open the letter <i data-lucide="arrow-right" width="15"></i></button></div>
+  </div>
+ </div>
+ <div class="footer"><span>NOUF · Forever in the little moments</span><span>MADE WITH CARE</span></div>
+</section>
+<nav class="mobile-nav" aria-label="Main navigation"><a href="#home" aria-label="Home"><i data-lucide="house"></i></a><a href="#story" aria-label="Memories"><i data-lucide="heart"></i></a><a href="#gallery" aria-label="Gallery"><i data-lucide="images"></i></a><a href="#letter" aria-label="Letter"><i data-lucide="mail"></i></a><button id="mobileStudio" aria-label="Private studio"><i data-lucide="settings-2"></i></button></nav>
+<audio id="audio" preload="none" loop></audio>
+<div class="modal" id="loginModal">
+ <div class="modal-card">
+  <div class="modal-top"><h2>Private access</h2><button class="close" data-close="loginModal"><i data-lucide="x"></i></button></div>
+  <p class="hint">Sign in to open the private studio.</p>
+  <div class="field"><label>Admin email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="you@example.com"></div>
+  <div class="field"><label>Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password"></div>
+  <button class="admin-btn dark" id="loginButton" type="button">Sign in</button>
+  <p class="hint" id="loginStatus" aria-live="polite"></p>
+ </div>
+</div>
+<div class="modal" id="studioModal">
+ <div class="modal-card">
+  <div class="modal-top"><h2>Private Studio</h2><button class="close" data-close="studioModal"><i data-lucide="x"></i></button></div>
+  <p class="hint">Private Studio · Cloud-synced changes are shared with every visitor.</p>
+  <div class="field"><label>Hero subtitle</label><input id="editTagline" placeholder="Your opening message"></div>
+  <div class="field"><label>Story title</label><input id="editMemoryTitle"></div>
+  <div class="field"><label>Story description</label><textarea id="editMemoryText"></textarea></div>
+  <div class="field"><label>Quote</label><textarea id="editQuote"></textarea></div>
+  <div class="field"><label>Personal letter (Arabic or English)</label><textarea id="editLetter" class="arabic" placeholder="اكتب رسالتك هنا..."></textarea></div>
+  <div class="field"><label>Music URL (direct MP3 / audio URL)</label><input id="editMusic" type="url" placeholder="https://example.com/song.mp3"></div>
+  <div class="field"><label>Add photos or videos</label><input id="mediaFiles" type="file" accept="image/*,video/*" multiple></div>
+  <div class="field"><label>Change main memory photo</label><input id="heroPhotoFile" type="file" accept="image/*"></div>
+  <div class="admin-actions"><button class="admin-btn dark" id="saveSettings">Save changes</button><button class="admin-btn" id="playMusic">Play / Pause music</button><button class="admin-btn" id="clearMedia">Clear added media</button></div>
+  <p class="hint" id="studioStatus" aria-live="polite"></p><button class="admin-btn" id="signOut" type="button">Sign out</button>
+  <p class="hint">Your account controls this studio. Never share your password or Supabase service-role key.</p>
+ </div>
+</div>
+<div class="modal" id="letterModal">
+ <div class="modal-card letter-modal">
+  <div class="modal-top"><span class="section-kicker">A LETTER FOR YOU</span><button class="close" data-close="letterModal"><i data-lucide="x"></i></button></div>
+  <h2 style="font:italic 46px var(--serif)">Dear Nouf,</h2>
+  <p id="letterBody" class="arabic">هذه مساحة رسالتك الخاصة. افتح الاستوديو واكتب كلماتك الحقيقية هنا.</p>
+  <div style="font:italic 20px var(--serif);margin-top:20px">With care, always.</div>
+ </div>
+</div>
+<script>
+if(window.lucide) lucide.createIcons();
+const $=id=>document.getElementById(id);
+const defaults={tagline:"Thank you for being a part of my life",memoryTitle:"The day our story began",memoryText:"A little date that became a beautiful part of our story.",quote:"“You make my world brighter, even in the quietest moments.”",letter:"هذه مساحة رسالتك الخاصة. افتح الاستوديو واكتب كلماتك الحقيقية هنا.",music:"",mainPhoto:""};
+let settings={...defaults};
+let supabase=null, session=null, mediaItems=[];
+const config=window.NOUF_SUPABASE_CONFIG||{};
+if(window.supabase?.createClient && config.url && config.anonKey && !config.url.includes("YOUR_") && !config.anonKey.includes("YOUR_")){
+  supabase=window.supabase.createClient(config.url,config.anonKey);
+}
+function status(message){$("studioStatus").textContent=message}
+function applySettings(){
+ $("heroTagline").textContent=settings.tagline;$("memoryTitle").textContent=settings.memoryTitle;$("memoryText").textContent=settings.memoryText;$("storyQuote").textContent=settings.quote;$("letterBody").textContent=settings.letter;
+ $("editTagline").value=settings.tagline;$("editMemoryTitle").value=settings.memoryTitle;$("editMemoryText").value=settings.memoryText;$("editQuote").value=settings.quote;$("editLetter").value=settings.letter;$("editMusic").value=settings.music||"";
+ if(settings.mainPhoto)$("storyPhoto").src=settings.mainPhoto;
+ setMusic(settings.music);
+}
+function openModal(id){$(id).classList.add("open");document.body.style.overflow="hidden"}
+function closeModal(id){$(id).classList.remove("open");document.body.style.overflow=""}
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
+function requestStudio(){
+ if(!supabase){$("loginStatus").textContent="Add your Supabase URL and anon key to supabase-config.js first.";openModal("loginModal");return}
+ if(session){openModal("studioModal");return}
+ openModal("loginModal");
+}
+let brandTaps=0,brandTimer;
+document.querySelector(".brand").addEventListener("click",e=>{
+ e.preventDefault();brandTaps++;clearTimeout(brandTimer);
+ brandTimer=setTimeout(()=>brandTaps=0,1800);
+ if(brandTaps>=5){brandTaps=0;requestStudio()}
+});
+$("loginButton").addEventListener("click",async()=>{
+ if(!supabase){$("loginStatus").textContent="Supabase is not configured yet.";return}
+ $("loginStatus").textContent="Signing in…";
+ const {data,error}=await supabase.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});
+ if(error){$("loginStatus").textContent=error.message;return}
+ session=data.session;closeModal("loginModal");openModal("studioModal");await loadCloud();
+});
+$("signOut").addEventListener("click",async()=>{if(supabase)await supabase.auth.signOut();session=null;closeModal("studioModal")});
+async function loadCloud(){
+ if(!supabase)return;
+ status("Loading live content…");
+ const {data,error}=await supabase.from("nouf_site").select("content").eq("id",1).maybeSingle();
+ if(error){status("Could not load settings: "+error.message);return}
+ if(data?.content)settings={...defaults,...data.content};
+ const {data:files,error:mediaError}=await supabase.from("nouf_media").select("*").order("created_at",{ascending:true});
+ if(mediaError){status("Settings loaded. Media list: "+mediaError.message)}else{mediaItems=files||[];renderCloudMedia()}
+ applySettings();status("Connected · changes sync across devices.");
+}
+function renderCloudMedia(){
+ document.querySelectorAll(".cloud-media").forEach(el=>el.remove());
+ mediaItems.forEach(item=>{
+  const tile=document.createElement("article");tile.className="media-tile cloud-media";
+  let media;
+  if(item.kind==="video"){media=document.createElement("video");media.src=item.url;media.controls=true;media.playsInline=true}
+  else{media=document.createElement("img");media.src=item.url;media.alt=item.caption||"Memory"}
+  tile.appendChild(media);const cap=document.createElement("div");cap.className="tile-caption";cap.textContent=item.caption||"A memory";tile.appendChild(cap);$("galleryStrip").appendChild(tile);
+ });
+}
+$("saveSettings").addEventListener("click",async()=>{
+ if(!supabase||!session){status("Sign in to save cloud changes.");return}
+ const next={tagline:$("editTagline").value||defaults.tagline,memoryTitle:$("editMemoryTitle").value||defaults.memoryTitle,memoryText:$("editMemoryText").value,quote:$("editQuote").value,letter:$("editLetter").value,music:$("editMusic").value.trim(),mainPhoto:settings.mainPhoto||""};
+ status("Saving and syncing…");
+ const {error}=await supabase.from("nouf_site").upsert({id:1,content:next,updated_at:new Date().toISOString()});
+ if(error){status("Save failed: "+error.message);return}
+ settings=next;applySettings();status("Saved · live updates are now available on every device.");
+});
+const audio=$("audio");
+function setMusic(url){audio.pause();audio.removeAttribute("src");if(url){audio.src=url;audio.load()}}
+async function toggleMusic(){if(!audio.src){status("Add a direct audio URL in Private Studio first.");return}try{if(audio.paused)await audio.play();else audio.pause()}catch(e){status("This audio link could not be played. Try a direct MP3 or audio file URL.")}}
+$("musicToggle").addEventListener("click",toggleMusic);$("playMusic").addEventListener("click",toggleMusic);
+async function uploadMedia(file,caption){
+ if(!supabase||!session)throw new Error("Sign in first.");
+ const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ const path=`${Date.now()}-${Math.random().toString(36).slice(2)}-${safe}`;
+ const {error}=await supabase.storage.from("nouf-media").upload(path,file,{upsert:false,contentType:file.type});
+ if(error)throw error;
+ const {data}=supabase.storage.from("nouf-media").getPublicUrl(path);
+ const kind=file.type.startsWith("video/")?"video":"image";
+ const {data:row,error:dbError}=await supabase.from("nouf_media").insert({path,url:data.publicUrl,kind,caption}).select().single();
+ if(dbError)throw dbError;
+ mediaItems.push(row);renderCloudMedia();
+}
+$("mediaFiles").addEventListener("change",async e=>{
+ const files=[...e.target.files];if(!files.length)return;
+ try{for(const file of files){status("Uploading "+file.name+"…");await uploadMedia(file,file.name.replace(/\.[^.]+$/,""))}status(files.length+" item(s) uploaded and synced.");}
+ catch(err){status("Upload failed: "+err.message)}
+ e.target.value="";
+});
+$("heroPhotoFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{status("Uploading main photo…");const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const path=`main-${Date.now()}-${safe}`;
+ const {error}=await supabase.storage.from("nouf-media").upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;
+ const {data}=supabase.storage.from("nouf-media").getPublicUrl(path);settings.mainPhoto=data.publicUrl;
+ const {error:saveError}=await supabase.from("nouf_site").upsert({id:1,content:settings,updated_at:new Date().toISOString()});if(saveError)throw saveError;
+ applySettings();status("Main photo uploaded and synced.");}catch(err){status("Photo upload failed: "+err.message)}
+ e.target.value="";
+});
+$("clearMedia").addEventListener("click",async()=>{
+ if(!supabase||!session)return;
+ if(!confirm("Remove all gallery media from the live site?"))return;
+ status("Removing gallery media…");
+ for(const item of mediaItems){await supabase.storage.from("nouf-media").remove([item.path]);await supabase.from("nouf_media").delete().eq("id",item.id)}
+ mediaItems=[];renderCloudMedia();status("Gallery media cleared.");
+});
+function showLetter(){openModal("letterModal")}
+$("openLetter").addEventListener("click",showLetter);$("openLetter2").addEventListener("click",showLetter);
+$("openLetter").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showLetter()}});
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+const sections=[...document.querySelectorAll(".scene")];const navLinks=[...document.querySelectorAll(".navlinks a")];const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+entry.target.id))}}),{threshold:.5});sections.forEach(s=>navObserver.observe(s));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal.open").forEach(m=>closeModal(m.id))});
+async function boot(){
+ if(!supabase){settings={...defaults,...JSON.parse(localStorage.getItem("noufSettings")||"{}")};applySettings();return}
+ const {data}=await supabase.auth.getSession();session=data.session;
+ const {data:site}=await supabase.from("nouf_site").select("content").eq("id",1).maybeSingle();
+ if(site?.content)settings={...defaults,...site.content};
+ const {data:files}=await supabase.from("nouf_media").select("*").order("created_at",{ascending:true});
+ mediaItems=files||[];renderCloudMedia();applySettings();
+ supabase.channel("nouf-live-content").on("postgres_changes",{event:"*",schema:"public",table:"nouf_site"},payload=>{
+  if(payload.new?.content){settings={...defaults,...payload.new.content};applySettings()}
+ }).on("postgres_changes",{event:"*",schema:"public",table:"nouf_media"},async()=>{const {data}=await supabase.from("nouf_media").select("*").order("created_at",{ascending:true});mediaItems=data||[];renderCloudMedia()}).subscribe();
+}
+boot();
+</script>
+</body>
+</html>
