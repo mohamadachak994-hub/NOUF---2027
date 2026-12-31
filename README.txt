@@ -1,27 +1,24 @@
-NOUF 2027 — Live-ready project
+NOUF 2027 — Enhanced Edition
+============================
 
-The original visual design and section layout are retained. Private Studio is hidden:
-tap the NOUF brand five times to open sign-in.
+This is the enhanced NOUF 2027 website project.
 
-SUPABASE SETUP
-1. Create a project at https://supabase.com/dashboard
-2. Project Settings → API: copy Project URL and anon/public key.
-3. Paste both into supabase-config.js. Never use a service_role key.
-4. Supabase → SQL Editor: run all of supabase-setup.sql.
-5. Authentication → Users: create your admin email/password.
-6. Disable public sign-ups. Keep only trusted admin accounts.
+Highlights:
+- Editorial paper letter with opening animation, scrollable reading area and reading progress.
+- Full-screen memory viewer for photos and videos, with previous/next navigation.
+- Animated gallery cards and photo/video labels.
+- Private Studio supports multiple photo/video uploads, music uploads/direct audio URLs, captions and main photo changes.
+- Cloud media cards show a delete control while an admin session is active.
+- Simplified mobile navigation (removed the far-right settings control).
 
-GITHUB PAGES
-1. Create a GitHub repository and upload these four files to its root.
-2. Settings → Pages → Deploy from a branch → main / root.
-3. Wait for the Pages URL.
+Deployment:
+1. Keep index.html, supabase-config.js and supabase-setup.sql together.
+2. Configure Supabase URL and anon key in supabase-config.js.
+3. Run the SQL setup in Supabase SQL Editor and configure Storage bucket/policies as described in the SQL.
+4. Publish the folder using GitHub Pages.
 
-LIVE FEATURES
-Shared settings, letter, quote, music URL and main photo; private email/password studio;
-gallery image/video uploads; realtime refresh across open visitors.
+Music:
+Use an audio file URL that the browser can access directly. For GitHub, use a raw file URL, not a repository page URL.
 
-IMPORTANT
-This package is prepared but is not live yet. It needs your Supabase URL/key and publishing.
-The media bucket is public for visitor playback; don't upload private files.
-Authenticated users can edit under the included SQL policies, so disable public sign-ups.
-Music player accepts a direct audio-file URL. Audio uploads are not connected to the player.
+Note:
+Cloud uploads, live sync and delete operations require a correctly configured Supabase project and its policies.

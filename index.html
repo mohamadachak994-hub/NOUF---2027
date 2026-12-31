@@ -25,7 +25,7 @@
 .topbar{position:absolute;z-index:10;top:max(16px,env(safe-area-inset-top));left:5%;right:5%;height:54px;border:1px solid var(--line);background:rgba(255,231,237,.15);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:40px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;box-shadow:0 10px 40px #31182725}
 .brand{display:flex;align-items:center;gap:9px;font:600 20px var(--serif);letter-spacing:.08em}.brand i{width:22px}
 .navlinks{display:flex;gap:5px;align-items:center}.navlinks a{font-size:12px;padding:9px 12px;border-radius:30px;color:#fff0f4;opacity:.9}.navlinks a.active,.navlinks a:hover{background:#fff3f43a}
-.top-actions{display:flex;gap:8px}#studioOpen,#mobileStudio{display:none!important}.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid #ffffff55;background:#ffffff22;color:white;display:grid;place-items:center;backdrop-filter:blur(10px)}
+.top-actions{display:flex;gap:8px}#studioOpen{display:none!important}#mobileStudio{display:grid!important}.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid #ffffff55;background:#ffffff22;color:white;display:grid;place-items:center;backdrop-filter:blur(10px)}
 .hero-copy{position:absolute;left:8%;right:8%;top:24%;text-align:center;max-width:780px;margin:auto;text-shadow:0 2px 24px #351a2c66}
 .eyebrow{font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:#ffe4ed}.hero-title{font:500 clamp(76px,17vw,164px)/.78 var(--serif);letter-spacing:-.045em;color:#ffd0df;margin:26px 0 18px;text-shadow:0 5px 40px #31172760}.hero-title span{display:inline-block;transform:rotate(-5deg);font-size:.55em;margin-left:8px;color:#ffb6ce}
 .tagline{font:italic clamp(19px,4vw,28px) var(--serif);margin:0 auto 26px;max-width:520px}.primary{display:inline-flex;align-items:center;gap:12px;padding:13px 22px;border:1px solid #fff9;border-radius:40px;background:linear-gradient(135deg,#fff4f2aa,#d884a577);color:white;backdrop-filter:blur(16px);font-size:12px;box-shadow:0 12px 32px #29132245;transition:.3s}.primary:hover{transform:translateY(-3px);background:#fff3f4aa}
@@ -52,6 +52,72 @@
  .footer{display:none}.mobile-nav{display:flex;position:fixed;z-index:20;bottom:max(10px,env(safe-area-inset-bottom));left:5%;right:5%;height:58px;border-radius:35px;background:#fff0f2d9;color:#73495c;border:1px solid #fff;backdrop-filter:blur(20px);justify-content:space-around;align-items:center;box-shadow:0 8px 35px #2a122144}.mobile-nav a,.mobile-nav button{display:grid;place-items:center;width:42px;height:42px;border:0;background:transparent;color:inherit}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* NOUF 2027 — visual refinement */
+:root{--pink:#efb4c7;--rose:#bd718d;--wine:#63394e}
+body{background:radial-gradient(ellipse at 50% 0%,#986078,#321b2c 72%)}
+.scene:before{filter:saturate(.88) contrast(1.05);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}.scene:hover:before{transform:scale(1.045)}
+.topbar{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;right:auto;transform:translateX(-50%);width:min(920px,92%);height:60px;padding:0 20px;background:rgba(48,25,40,.42);border-color:#ffffff45;box-shadow:0 18px 55px #160b1744,inset 0 1px #ffffff30}
+.brand{font-size:23px;letter-spacing:.13em}.brand i{color:#ffd7e3}.navlinks{padding:5px;border:1px solid #ffffff24;border-radius:30px;background:#ffffff0d}.navlinks a{padding:10px 17px;font-size:11px;letter-spacing:.05em;transition:.25s}.navlinks a.active{background:linear-gradient(135deg,#f8d5df55,#fff2f422);box-shadow:inset 0 0 0 1px #ffffff25}
+.iconbtn{width:42px;height:42px;border-color:#ffffff50;background:#ffffff19;transition:.25s}.iconbtn:hover{transform:translateY(-2px);background:#ffffff35}
+.hero-copy{top:25%;max-width:900px}.hero-title{font-size:clamp(90px,18vw,190px);letter-spacing:-.06em;text-shadow:0 8px 55px #1c0c18aa,0 0 80px #ffc5d755}.eyebrow{letter-spacing:.42em}.primary{border-radius:50px;padding:15px 23px;background:linear-gradient(120deg,#f9dbe5aa,#a85f7d88);border-color:#ffffff80;box-shadow:0 14px 40px #1b0c1855,inset 0 1px #ffffff80;letter-spacing:.035em}.primary:active{transform:scale(.97)}
+.glass-panel{background:linear-gradient(145deg,#fff1f52e,#ffffff0b);border-color:#ffffff65;box-shadow:0 30px 90px #1b0d1b55,inset 0 1px #ffffff35}.story-card{border-radius:34px}.memory-photo{border-radius:13px;box-shadow:0 30px 75px #180b17aa;transition:transform .5s}.memory-photo:hover{transform:rotate(0) translateY(-7px)}.memory-photo img{border-radius:5px}.gallery-strip{padding:18px 5px 35px;gap:22px}.media-tile{flex-basis:min(66vw,290px);height:min(65vh,520px);border-radius:170px 170px 24px 24px;transition:transform .35s,box-shadow .35s}.media-tile:hover{transform:translateY(-8px);box-shadow:0 35px 75px #160a17aa}.media-tile img,.media-tile video{transition:transform .8s}.media-tile:hover img{transform:scale(1.045)}.tile-caption{font-size:23px;text-shadow:0 2px 15px #170914}.media-delete{position:absolute;z-index:5;right:13px;top:13px;width:40px;height:40px;border:1px solid #fff9;border-radius:50%;background:#351b2bcc;color:#fff;display:grid;place-items:center;backdrop-filter:blur(12px)}.media-delete svg{width:17px}
+.letter-wrap{gap:7vw}.envelope{border:1px solid #ffffff88;box-shadow:0 35px 90px #160a1888,inset 0 1px #fff9}.seal{width:82px;height:82px}.modal{background:#180d18c9;backdrop-filter:blur(22px)}.modal-card{border:1px solid #e8c5d1;border-radius:30px;box-shadow:0 35px 110px #10070dbb}.field input:focus,.field textarea:focus{border-color:#b86b88;box-shadow:0 0 0 3px #dca2b522}.admin-btn{transition:.2s}.admin-btn:hover{transform:translateY(-2px);filter:brightness(.98)}
+.mobile-nav{background:rgba(255,244,247,.88);box-shadow:0 15px 50px #170b1b55,inset 0 1px #fff;border-color:#fff9;height:64px}.mobile-nav a,.mobile-nav button{width:46px;height:46px;border-radius:50%;transition:.2s}.mobile-nav a:active,.mobile-nav button:active{background:#e8c1cf}.mobile-nav button{display:grid!important}
+@media(max-width:700px){.topbar{height:54px;width:92%;padding:0 14px}.top-actions .iconbtn{width:38px;height:38px}.hero-copy{top:27%}.hero-title{font-size:clamp(82px,22vw,126px)}.scene-inner{padding-top:100px;padding-bottom:105px}.story-layout{gap:35px}.story-card{border-radius:27px}.media-tile{flex-basis:74vw;height:54svh;border-radius:130px 130px 20px 20px}.gallery-head .primary{margin-top:12px}.mobile-nav{left:6%;right:6%;bottom:max(12px,env(safe-area-inset-bottom))}}
+
+
+/* NOUF 2027 — editorial paper + cinematic memory viewer */
+
+.media-tile.media-fallback{background:radial-gradient(ellipse at 50% 28%,rgba(255,230,237,.38),transparent 42%),linear-gradient(145deg,#c58b9f,#76465e 58%,#3d2638)}
+.media-tile.media-fallback:before{content:"";position:absolute;z-index:1;left:50%;top:43%;width:58px;height:58px;transform:translate(-50%,-50%);border:1px solid #fff8;border-radius:50%;background:#fff1;box-shadow:0 0 0 12px #fff1; }
+.media-tile.media-fallback:after{z-index:1}
+.media-tile.media-fallback img{display:none}
+
+.modal{z-index:80;opacity:0;transition:opacity .32s ease}
+.modal.open{opacity:1}
+.modal-card{border:1px solid #fff9}
+.letter-overlay{padding:14px;background:rgba(25,10,19,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.letter-sheet{position:relative;width:min(680px,100%);height:min(820px,86dvh);min-height:440px;overflow:hidden;display:flex;flex-direction:column;padding:clamp(22px,6vw,48px) clamp(22px,7vw,62px) 20px;color:#4b303a;background-color:#fffaf2;background-image:repeating-linear-gradient(0deg,transparent 0,transparent 35px,rgba(168,126,126,.105) 36px),radial-gradient(ellipse at 10% 5%,rgba(255,255,255,.9),transparent 42%),linear-gradient(115deg,#fffaf5,#f7eee7);border:1px solid #f1d8d2;border-radius:5px 5px 18px 5px;box-shadow:0 35px 100px #09030999, inset 0 0 45px rgba(153,105,103,.08);transform:translateY(35px) rotateX(5deg) scale(.96);opacity:.2;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .45s ease}
+.letter-overlay.open .letter-sheet{transform:translateY(0) rotateX(0) scale(1);opacity:1}
+.letter-sheet:before{content:"";position:absolute;left:20px;top:0;bottom:0;width:1px;background:rgba(202,144,151,.22)}
+.letter-sheet:after{content:"";position:absolute;right:0;bottom:0;width:0;height:0;border-style:solid;border-width:0 0 34px 34px;border-color:transparent transparent #ead9d0 transparent;filter:drop-shadow(-2px -2px 2px #cbb8b0)}
+.paper-topline,.paper-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#a27c82;font:600 9px var(--sans);letter-spacing:.2em}
+.paper-close{flex:0 0 42px;width:42px;height:42px;border:1px solid #ead4d7;border-radius:50%;background:#f4e3e3;color:#875967;display:grid;place-items:center;transition:transform .25s,background .25s}
+.paper-close:hover{transform:rotate(90deg);background:#ecd3d8}
+.paper-stamp{position:absolute;right:clamp(22px,7vw,62px);top:90px;width:48px;height:48px;border:1px solid #dcb9bd;border-radius:50%;display:grid;place-items:center;color:#b47c88;transform:rotate(12deg);opacity:.75}
+.paper-kicker{margin-top:clamp(24px,5vh,48px);font:600 9px var(--sans);letter-spacing:.34em;color:#bb8990}
+.paper-heading{font:italic 500 clamp(43px,9vw,66px)/1 var(--serif)!important;margin:20px 0 14px!important;color:#4a303a}
+.paper-rule{height:1px;background:linear-gradient(90deg,#d9b8b8,transparent);margin:0 0 20px}
+.paper-rule span{display:block;width:52px;height:2px;background:#b9818d}
+.paper-reading{overflow-y:auto;overscroll-behavior:contain;flex:1;padding:2px 7px 16px 0;scrollbar-width:thin;scrollbar-color:#d5b3b7 transparent}
+.paper-reading p{font:clamp(19px,4.7vw,25px)/2.05 var(--arabic);text-align:right;white-space:pre-wrap;margin:0;color:#513b43}
+.paper-signoff{display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding:13px 0 15px;color:#94717a;font:italic 17px var(--serif)}
+.paper-signoff strong{font:italic 25px var(--serif);color:#654453}
+.paper-bottom{border-top:1px solid #e8d8d2;padding-top:12px;font-size:8px;letter-spacing:.13em}
+.reading-progress{letter-spacing:.04em}
+.lightbox-overlay{background:rgba(17,8,14,.92);padding:56px 18px 48px;gap:12px}
+.lightbox-frame{width:min(780px,100%);height:min(76dvh,760px);display:grid;place-items:center;animation:lightboxIn .38s cubic-bezier(.2,.8,.2,1)}
+.lightbox-frame img,.lightbox-frame video{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;box-shadow:0 25px 90px #0009}
+.lightbox-caption{color:#f9e8ed;font:italic 21px var(--serif);text-align:center;min-height:28px}
+.lightbox-close,.lightbox-arrow{position:absolute;z-index:2;border:1px solid #ffffff44;background:#ffffff16;color:#fff;border-radius:50%;display:grid;place-items:center;backdrop-filter:blur(12px)}
+.lightbox-close{top:18px;right:18px;width:44px;height:44px}.lightbox-arrow{top:50%;width:42px;height:42px;transform:translateY(-50%)}.lightbox-arrow.prev{left:10px}.lightbox-arrow.next{right:10px}
+.media-tile{cursor:zoom-in;animation:tileRise .65s both;transition:transform .35s,box-shadow .35s}
+.media-tile:nth-child(2){animation-delay:.08s}.media-tile:nth-child(3){animation-delay:.16s}.media-tile:nth-child(4){animation-delay:.24s}.media-tile:hover{transform:translateY(-8px);box-shadow:0 32px 65px #25111d88}
+.media-tile .tile-delete{position:absolute;z-index:5;top:12px;right:12px;width:36px;height:36px;border:1px solid #fff8;border-radius:50%;background:#3a1c2dbb;color:white;display:grid;place-items:center;backdrop-filter:blur(10px)}
+.media-tile .tile-kind{position:absolute;z-index:3;top:17px;left:17px;font:600 9px var(--sans);letter-spacing:.15em;color:#fff;background:#2e172b88;padding:7px 10px;border-radius:20px}
+.upload-field small{font-size:11px;line-height:1.5;color:#947789}
+@keyframes tileRise{from{opacity:0;transform:translateY(25px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lightboxIn{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:700px){
+ .letter-sheet{height:calc(100dvh - 122px);min-height:390px;padding:20px 23px 15px;border-radius:5px 5px 16px 5px}
+ .paper-kicker{margin-top:24px}.paper-stamp{top:74px;width:40px;height:40px}
+ .paper-heading{margin:17px 0 12px!important}.paper-reading p{font-size:clamp(18px,5.1vw,22px);line-height:2}
+ .paper-signoff{padding:8px 0 10px}.paper-bottom{font-size:7px}
+ .lightbox-overlay{padding-left:12px;padding-right:12px}.lightbox-frame{height:70dvh}.lightbox-arrow{width:35px;height:35px}.lightbox-arrow.prev{left:5px}.lightbox-arrow.next{right:5px}
+}
+@media(prefers-reduced-motion:reduce){.letter-sheet,.media-tile,.lightbox-frame{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -109,7 +175,7 @@
  </div>
  <div class="footer"><span>NOUF · Forever in the little moments</span><span>MADE WITH CARE</span></div>
 </section>
-<nav class="mobile-nav" aria-label="Main navigation"><a href="#home" aria-label="Home"><i data-lucide="house"></i></a><a href="#story" aria-label="Memories"><i data-lucide="heart"></i></a><a href="#gallery" aria-label="Gallery"><i data-lucide="images"></i></a><a href="#letter" aria-label="Letter"><i data-lucide="mail"></i></a><button id="mobileStudio" aria-label="Private studio"><i data-lucide="settings-2"></i></button></nav>
+<nav class="mobile-nav" aria-label="Main navigation"><a href="#home" aria-label="Home"><i data-lucide="house"></i></a><a href="#story" aria-label="Memories"><i data-lucide="heart"></i></a><a href="#gallery" aria-label="Gallery"><i data-lucide="images"></i></a><a href="#letter" aria-label="Letter"><i data-lucide="mail"></i></a></nav>
 <audio id="audio" preload="none" loop></audio>
 <div class="modal" id="loginModal">
  <div class="modal-card">
@@ -130,21 +196,34 @@
   <div class="field"><label>Story description</label><textarea id="editMemoryText"></textarea></div>
   <div class="field"><label>Quote</label><textarea id="editQuote"></textarea></div>
   <div class="field"><label>Personal letter (Arabic or English)</label><textarea id="editLetter" class="arabic" placeholder="اكتب رسالتك هنا..."></textarea></div>
-  <div class="field"><label>Music URL (direct MP3 / audio URL)</label><input id="editMusic" type="url" placeholder="https://example.com/song.mp3"></div>
-  <div class="field"><label>Add photos or videos</label><input id="mediaFiles" type="file" accept="image/*,video/*" multiple></div>
+  <div class="field"><label>Music URL (MP3, M4A, OGG or GitHub raw link)</label><input id="editMusic" type="url" placeholder="https://.../song.mp3"></div>
+  <div class="field"><label>Or upload a music file</label><input id="musicFile" type="file" accept="audio/*"><p class="hint">Upload MP3 / M4A / OGG directly. GitHub links must point to the raw audio file, not the repository page.</p></div>
+  <div class="field upload-field"><label for="mediaFiles">Add to the memory collection</label><input id="mediaFiles" type="file" accept="image/*,video/*" multiple><small>Choose several photos and videos at once. Each upload becomes its own animated memory card.</small></div>
   <div class="field"><label>Change main memory photo</label><input id="heroPhotoFile" type="file" accept="image/*"></div>
+  <div class="field"><label>Caption for these memories</label><input id="mediaCaption" placeholder="A memory worth keeping"></div>
   <div class="admin-actions"><button class="admin-btn dark" id="saveSettings">Save changes</button><button class="admin-btn" id="playMusic">Play / Pause music</button><button class="admin-btn" id="clearMedia">Clear added media</button></div>
   <p class="hint" id="studioStatus" aria-live="polite"></p><button class="admin-btn" id="signOut" type="button">Sign out</button>
   <p class="hint">Your account controls this studio. Never share your password or Supabase service-role key.</p>
  </div>
 </div>
-<div class="modal" id="letterModal">
- <div class="modal-card letter-modal">
-  <div class="modal-top"><span class="section-kicker">A LETTER FOR YOU</span><button class="close" data-close="letterModal"><i data-lucide="x"></i></button></div>
-  <h2 style="font:italic 46px var(--serif)">Dear Nouf,</h2>
-  <p id="letterBody" class="arabic">هذه مساحة رسالتك الخاصة. افتح الاستوديو واكتب كلماتك الحقيقية هنا.</p>
-  <div style="font:italic 20px var(--serif);margin-top:20px">With care, always.</div>
+<div class="modal letter-overlay" id="letterModal" aria-label="A letter for Nouf">
+ <div class="letter-sheet">
+  <div class="paper-topline"><span>PERSONAL CORRESPONDENCE</span><button class="paper-close" data-close="letterModal" aria-label="Close letter"><i data-lucide="x"></i></button></div>
+  <div class="paper-stamp"><i data-lucide="heart"></i></div>
+  <div class="paper-kicker">A LETTER, JUST FOR YOU</div>
+  <h2 class="paper-heading">Dear Nouf,</h2>
+  <div class="paper-rule"><span></span></div>
+  <div class="paper-reading" id="paperReading"><p id="letterBody" class="arabic">هذه مساحة رسالتك الخاصة. افتح الاستوديو واكتب كلماتك الحقيقية هنا.</p></div>
+  <div class="paper-signoff"><span>With all my heart,</span><strong>Always yours.</strong></div>
+  <div class="paper-bottom"><span>NO. 001 · A LITTLE WORLD</span><span class="reading-progress" id="readingProgress">0% read</span></div>
  </div>
+</div>
+<div class="modal lightbox-overlay" id="memoryLightbox" aria-label="Memory viewer">
+ <button class="lightbox-close" data-close="memoryLightbox" aria-label="Close image"><i data-lucide="x"></i></button>
+ <button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous memory"><i data-lucide="chevron-left"></i></button>
+ <div class="lightbox-frame" id="lightboxFrame"></div>
+ <button class="lightbox-arrow next" id="lightboxNext" aria-label="Next memory"><i data-lucide="chevron-right"></i></button>
+ <div class="lightbox-caption" id="lightboxCaption"></div>
 </div>
 <script>
 if(window.lucide) lucide.createIcons();
@@ -196,16 +275,27 @@ async function loadCloud(){
  if(mediaError){status("Settings loaded. Media list: "+mediaError.message)}else{mediaItems=files||[];renderCloudMedia()}
  applySettings();status("Connected · changes sync across devices.");
 }
+async function deleteMedia(item){if(!confirm("Delete this photo or video from the gallery?"))return;status("Deleting media…");const {error}=await supabase.storage.from("nouf-media").remove([item.path]);if(error){status("Delete failed: "+error.message);return}const {error:dbError}=await supabase.from("nouf_media").delete().eq("id",item.id);if(dbError){status("File removed, but database cleanup failed: "+dbError.message);return}mediaItems=mediaItems.filter(x=>x.id!==item.id);renderCloudMedia();status("Memory deleted.")}
 function renderCloudMedia(){
  document.querySelectorAll(".cloud-media").forEach(el=>el.remove());
- mediaItems.forEach(item=>{
-  const tile=document.createElement("article");tile.className="media-tile cloud-media";
+ mediaItems.forEach((item,index)=>{
+  const tile=document.createElement("article");tile.className="media-tile cloud-media";tile.dataset.memoryIndex=String(index);
   let media;
-  if(item.kind==="video"){media=document.createElement("video");media.src=item.url;media.controls=true;media.playsInline=true}
-  else{media=document.createElement("img");media.src=item.url;media.alt=item.caption||"Memory"}
-  tile.appendChild(media);const cap=document.createElement("div");cap.className="tile-caption";cap.textContent=item.caption||"A memory";tile.appendChild(cap);$("galleryStrip").appendChild(tile);
+  if(item.kind==="video"){media=document.createElement("video");media.src=item.url;media.playsInline=true;media.preload="metadata";media.muted=true}
+  else{media=document.createElement("img");media.src=item.url;media.alt=item.caption||"Memory";media.loading="lazy"}
+  tile.appendChild(media);
+  const kind=document.createElement("span");kind.className="tile-kind";kind.textContent=item.kind==="video"?"MOTION MEMORY":"PHOTO MEMORY";tile.appendChild(kind);
+  const cap=document.createElement("div");cap.className="tile-caption";cap.textContent=item.caption||"A memory";tile.appendChild(cap);
+  if(session){const del=document.createElement("button");del.className="tile-delete";del.type="button";del.setAttribute("aria-label","Delete memory");del.innerHTML='<i data-lucide="trash-2"></i>';del.addEventListener("click",ev=>{ev.stopPropagation();deleteMedia(item)});tile.appendChild(del)}
+  $("galleryStrip").appendChild(tile);
  });
+ if(window.lucide)lucide.createIcons();
 }
+
+$("musicFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;if(!supabase||!session){status("Sign in before uploading music.");e.target.value="";return}
+ try{status("Uploading music…");const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const path=`music-${Date.now()}-${safe}`;const {error}=await supabase.storage.from("nouf-media").upload(path,file,{upsert:false,contentType:file.type||"audio/mpeg"});if(error)throw error;const {data}=supabase.storage.from("nouf-media").getPublicUrl(path);$("editMusic").value=data.publicUrl;settings.music=data.publicUrl;setMusic(data.publicUrl);status("Music uploaded. Press Save changes to publish it.");}catch(err){status("Music upload failed: "+err.message)}e.target.value="";
+});
 $("saveSettings").addEventListener("click",async()=>{
  if(!supabase||!session){status("Sign in to save cloud changes.");return}
  const next={tagline:$("editTagline").value||defaults.tagline,memoryTitle:$("editMemoryTitle").value||defaults.memoryTitle,memoryText:$("editMemoryText").value,quote:$("editQuote").value,letter:$("editLetter").value,music:$("editMusic").value.trim(),mainPhoto:settings.mainPhoto||""};
@@ -232,7 +322,7 @@ async function uploadMedia(file,caption){
 }
 $("mediaFiles").addEventListener("change",async e=>{
  const files=[...e.target.files];if(!files.length)return;
- try{for(const file of files){status("Uploading "+file.name+"…");await uploadMedia(file,file.name.replace(/\.[^.]+$/,""))}status(files.length+" item(s) uploaded and synced.");}
+ try{for(const file of files){status("Uploading "+file.name+"…");await uploadMedia(file,$("mediaCaption").value.trim()||file.name.replace(/\.[^.]+$/,""))}status(files.length+" item(s) uploaded and synced.");}
  catch(err){status("Upload failed: "+err.message)}
  e.target.value="";
 });
@@ -252,13 +342,45 @@ $("clearMedia").addEventListener("click",async()=>{
  for(const item of mediaItems){await supabase.storage.from("nouf-media").remove([item.path]);await supabase.from("nouf_media").delete().eq("id",item.id)}
  mediaItems=[];renderCloudMedia();status("Gallery media cleared.");
 });
-function showLetter(){openModal("letterModal")}
+
+$("galleryStrip").addEventListener("error",e=>{if(e.target.tagName==="IMG"){const tile=e.target.closest(".media-tile");if(tile)tile.classList.add("media-fallback")}},true);
+let lightboxIndex=0;
+function memoryEntries(){
+ const entries=[...document.querySelectorAll("#galleryStrip .media-tile")].map(tile=>{
+  const media=tile.querySelector("img,video");return media?{url:media.currentSrc||media.src,kind:media.tagName.toLowerCase()==="video"?"video":"image",caption:tile.querySelector(".tile-caption")?.textContent||"A memory"}:null;
+ }).filter(Boolean);
+ return entries;
+}
+function showMemory(index){
+ const entries=memoryEntries();if(!entries.length)return;
+ lightboxIndex=(index+entries.length)%entries.length;const item=entries[lightboxIndex];
+ const frame=$("lightboxFrame");frame.replaceChildren();
+ const media=document.createElement(item.kind==="video"?"video":"img");media.src=item.url;
+ if(item.kind==="video"){media.controls=true;media.autoplay=true;media.playsInline=true}else{media.alt=item.caption}
+ frame.appendChild(media);$("lightboxCaption").textContent=item.caption;
+ $("lightboxPrev").style.display=entries.length>1?"grid":"none";$("lightboxNext").style.display=entries.length>1?"grid":"none";
+ openModal("memoryLightbox");
+}
+$("galleryStrip").addEventListener("click",e=>{
+ if(e.target.closest(".tile-delete"))return;
+ const tile=e.target.closest(".media-tile");if(!tile)return;
+ const tiles=[...$("galleryStrip").querySelectorAll(".media-tile")];showMemory(tiles.indexOf(tile));
+});
+$("lightboxPrev").addEventListener("click",()=>showMemory(lightboxIndex-1));
+$("lightboxNext").addEventListener("click",()=>showMemory(lightboxIndex+1));
+$("paperReading").addEventListener("scroll",()=>{
+ const el=$("paperReading"),max=el.scrollHeight-el.clientHeight;
+ const pct=max<=0?100:Math.round(el.scrollTop/max*100);$("readingProgress").textContent=pct+"% read";
+});
+
+function showLetter(){ $("paperReading").scrollTop=0;$("readingProgress").textContent="0% read";openModal("letterModal") }
 $("openLetter").addEventListener("click",showLetter);$("openLetter2").addEventListener("click",showLetter);
 $("openLetter").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showLetter()}});
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 const sections=[...document.querySelectorAll(".scene")];const navLinks=[...document.querySelectorAll(".navlinks a")];const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+entry.target.id))}}),{threshold:.5});sections.forEach(s=>navObserver.observe(s));
-document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal.open").forEach(m=>closeModal(m.id))});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal.open").forEach(m=>closeModal(m.id));
+ if($("memoryLightbox").classList.contains("open")){if(e.key==="ArrowRight")showMemory(lightboxIndex+1);if(e.key==="ArrowLeft")showMemory(lightboxIndex-1)}});
 async function boot(){
  if(!supabase){settings={...defaults,...JSON.parse(localStorage.getItem("noufSettings")||"{}")};applySettings();return}
  const {data}=await supabase.auth.getSession();session=data.session;
